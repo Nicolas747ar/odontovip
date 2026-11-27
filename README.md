@@ -180,3 +180,21 @@ igual em qualquer hospedagem; fora da Netlify, publique só esses arquivos.
 Indexação: `robots.txt` libera tudo e aponta o `sitemap.xml`. A prévia de link
 em WhatsApp e redes usa `assets/img/og-odontovip.jpg` (1200x630), gerada a
 partir do selo e do lettering da marca.
+
+## Desenho atual (C3, 27/11/2026)
+
+Mesma linguagem do app OdontoVip: azul com degradê, onda com filete dourado, cartões arredondados,
+títulos em **Sora** e texto em **Plus Jakarta Sans**, ícones de traço (nunca emoji).
+
+- `assets/video/hero.mp4`: fundo da capa (sem áudio, desfocado pelo véu azul).
+- `assets/video/odontovip-clinica.mp4`: vídeo real da clínica, recortado do Reel (sem a interface do
+  Instagram nem textos), 1080×1350, sem áudio. O master em 4K fica fora do repositório.
+- Botões de agendar sem unidade abrem «Qual unidade?» (Prazeres ou Norte); os links de WhatsApp ficam
+  em `window.ODONTOVIP_WA`, no fim do `index.html`.
+- `odontovip-completo.html` ainda é o desenho anterior.
+
+## Cloudflare (projeto «clinica»)
+
+Worker com arquivos estáticos conectado a este repositório. Build: `sh build.sh` (monta `dist/` e reescreve a URL
+para `SITE_URL`, por padrão `https://clinica.odontovip.workers.dev/`). Deploy: `npx wrangler deploy` (lê
+`wrangler.jsonc`). Os cabeçalhos ficam em `cloudflare-headers`, copiado como `dist/_headers`.
